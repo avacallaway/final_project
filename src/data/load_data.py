@@ -8,4 +8,6 @@ def load_dataset(file_path: str) -> pd.DataFrame:
 
 if __name__ == "__main__":
     df = load_dataset("data/raw/train.csv")
+    test_df = load_dataset("data/raw/test.csv")
     print(df.head())
+    print(test_df.head())
