@@ -3,6 +3,8 @@ from sklearn.impute import SimpleImputer
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import StandardScaler, OneHotEncoder
 from sklearn.compose import ColumnTransformer
+import pandas as pd
+import os
 
 def encode_dataset(X_train, X_val, X_test):
     # Separate columns for one hot encoding
@@ -40,3 +42,16 @@ if __name__ == "__main__":
     X_train, X_val, X_test, y_train, y_val = split_data(clean, clean_test)
     X_train_transformed, X_val_transformed, X_test_transformed = build_features_dataset(X_train, X_val, X_test)
     X_train_final, X_val_final, X_test_final = encode_dataset(X_train_transformed, X_val_transformed, X_test_transformed)
+
+    # Ensure the processed directory exists
+    os.makedirs("data/processed", exist_ok=True)
+    # Save the cleaned data
+    processed_path = "data/processed/churn_train_predictors_final.csv"
+    processed_path_valid = "data/processed/churn_validation_predictors_final.csv"
+    processed_path_test = "data/processed/churn_test_predictors_final.csv"
+    pd.DataFrame(X_train_final).to_csv(processed_path, index=False)
+    pd.DataFrame(X_val_final).to_csv(processed_path_valid, index=False)
+    pd.DataFrame(X_test_final).to_csv(processed_path_test, index=False)
+    print(f"Cleaned data saved to {processed_path}")
+    print(f"Cleaned data saved to {processed_path_valid}")
+    print(f"Cleaned data saved to {processed_path_test}")
